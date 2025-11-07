@@ -1,0 +1,198 @@
+﻿@model QuanLyHieuThuoc.Models.Entity.Thuoc
+
+@{
+    ViewData["Title"] = "Xác nhận Xóa";
+}
+
+<style>
+    body {
+        background-color: #F4F7F9 !important;
+        font-family: 'Inter', 'Segoe UI';
+        color: #333333;
+    }
+
+    .delete-container {
+        padding: 50px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 80vh;
+    }
+
+    .delete-card {
+        max-width: 700px;
+        width: 100%;
+        background: #FFFFFF;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+        border: none;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #D32F2F;
+        margin-bottom: 5px;
+    }
+
+    h3.warning-message {
+        color: #D32F2F;
+        font-weight: 700;
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        padding-bottom: 0;
+    }
+
+    hr.section-divider {
+        border: 0;
+        border-top: 1px solid #E0E0E0;
+        margin-top: 5px;
+        margin-bottom: 20px;
+    }
+
+    .detail-list {
+        padding: 0;
+        margin-top: 0;
+    }
+
+        .detail-list dt, .detail-list dd {
+            padding: 8px 0;
+            border-bottom: 1px dashed #EEEEEE;
+        }
+
+        .detail-list dt {
+            font-weight: 600;
+            color: #4CAF50;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .detail-list dd {
+            font-weight: 500;
+            color: #333333;
+        }
+
+    .value-price {
+        font-weight: 700;
+        color: #C62828;
+        font-size: 1.1rem;
+    }
+
+    .form-actions {
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .btn-action {
+        display: inline-block;
+        border-radius: 8px;
+        padding: 12px 25px;
+        text-decoration: none !important;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 1rem;
+        transition: none !important;
+        box-shadow: none !important;
+        border: none;
+        filter: brightness(100%) !important;
+    }
+
+    .btn-delete-final {
+        background: #D32F2F !important;
+        color: #FFFFFF !important;
+    }
+
+        .btn-delete-final:hover, .btn-delete-final:focus {
+            background: #D32F2F !important;
+            color: #FFFFFF !important;
+            filter: brightness(100%) !important;
+        }
+
+    .link-back {
+        display: inline-block;
+        background: #9E9E9E !important;
+        color: #FFFFFF !important;
+        text-decoration: none !important;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 1rem;
+        border-radius: 8px;
+        padding: 12px 25px;
+        transition: none !important;
+        box-shadow: none !important;
+        filter: brightness(100%) !important;
+    }
+
+        .link-back:hover, .link-back:focus {
+            background: #9E9E9E !important;
+            color: #FFFFFF !important;
+            filter: brightness(100%) !important;
+        }
+
+</style>
+
+<div class="delete-container">
+    <div class="delete-card">
+        <h1>XÁC NHẬN XÓA</h1>
+        <h3 class="warning-message">
+            Bạn có chắc chắn muốn ngừng kinh doanh dược phẩm này không?
+        </h3>
+
+        <hr class="section-divider" />
+
+        <dl class="row detail-list">
+
+            <dt class="col-sm-3">Tên thuốc</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.TenThuoc)
+            </dd>
+
+            <dt class="col-sm-3">Mô tả</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.MoTa)
+            </dd>
+
+            <dt class="col-sm-3">Cách Đóng Gói</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.QuyCachDongGoi)
+            </dd>
+
+            <dt class="col-sm-3">Giá</dt>
+            <dd class="col-sm-9 value-price">
+                @Model.GiaBan.ToString("N0") VNĐ
+            </dd>
+
+            <dt class="col-sm-3">Tồn</dt>
+            <dd class="col-sm-9">
+                @Html.DisplayFor(model => model.SoLuongTon)
+            </dd>
+
+            <dt class="col-sm-3">Loại</dt>
+            <dd class="col-sm-9">
+                @(Model.LoaiThuoc != null ? Model.LoaiThuoc.TenLoaiThuoc : "Không xác định")
+            </dd>
+
+            <dt class="col-sm-3">Trạng thái</dt>
+            <dd class="col-sm-9">
+                @if (Model.IsDeleted)
+                {
+                    <span class="badge badge-danger-custom" style="background-color: #D32F2F !important; color: white; border-radius: 5px; padding: 5px;">Ngừng Kinh Doanh</span>
+                }
+                else
+                {
+                    <span class="badge badge-success-custom" style="background-color: #4CAF50 !important; color: white; border-radius: 5px; padding: 5px;">Hoạt Động</span>
+                }
+            </dd>
+        </dl>
+
+        <form asp-action="Delete" class="form-actions">
+            <input type="hidden" asp-for="ThuocId" />
+            <input type="submit" value="XÁC NHẬN XÓA" class="btn btn-action btn-delete-final" />
+            <a asp-action="Index" class="link-back">QUAY LẠI</a>
+        </form>
+    </div>
+</div>

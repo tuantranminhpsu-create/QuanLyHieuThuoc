@@ -1,0 +1,231 @@
+﻿@model QuanLyHieuThuoc.Models.Entity.Thuoc
+
+@{
+    ViewData["Title"] = "Thuốc: " + Model.TenThuoc;
+    Layout = "_Layout";
+}
+
+<style>
+@Html.Raw(@"
+body {
+    background-color: #F4F7F9 !important;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333333;
+}
+
+.details-container {
+    min-height: 85vh;
+    padding: 60px 15px;
+    background-color: transparent;
+    color: #333333;
+}
+
+.title-container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.title {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #00796B;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+    margin-bottom: 5px;
+
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #00796B;
+    width: 0;
+
+    animation:
+        typing 2.5s steps(30, end) forwards,
+        blink-caret .75s step-end infinite;
+}
+
+.drug-name-header {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333333;
+    margin-top: 5px;
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #B2DFDB;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 2.5s forwards;
+}
+
+.details-card {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out 3s forwards;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 20px 30px;
+    text-align: left;
+}
+
+dt, dd {
+    opacity: 0;
+    transform: translateX(-20px);
+    animation: appear-slide 0.5s ease-out forwards;
+}
+
+dl dt:nth-of-type(1), dl dd:nth-of-type(1) { animation-delay: 3.5s; }
+dl dt:nth-of-type(2), dl dd:nth-of-type(2) { animation-delay: 3.7s; }
+dl dt:nth-of-type(3), dl dd:nth-of-type(3) { animation-delay: 3.9s; }
+dl dt:nth-of-type(4), dl dd:nth-of-type(4) { animation-delay: 4.1s; }
+dl dt:nth-of-type(5), dl dd:nth-of-type(5) { animation-delay: 4.3s; }
+dl dt:nth-of-type(6), dl dd:nth-of-type(6) { animation-delay: 4.5s; }
+dl dt:nth-of-type(7), dl dd:nth-of-type(7) { animation-delay: 4.7s; }
+
+dt {
+    font-weight: 700;
+    color: #00796B;
+    text-transform: uppercase;
+    font-size: 1rem;
+    padding-top: 5px;
+}
+
+dd {
+    margin: 0;
+    color: #555555;
+    font-size: 1.05rem;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #E0E0E0;
+}
+
+.dd-price {
+    color: #C62828;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.dd-status-active {
+    color: #2E7D32;
+    font-weight: 700;
+}
+
+.dd-status-inactive {
+    color: #D32F2F;
+    font-weight: 700;
+}
+
+
+.actions {
+    margin-top: 40px;
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 1s ease-in 5.5s forwards;
+}
+
+.btn-action {
+    display: inline-block;
+    border-radius: 8px;
+    padding: 12px 25px;
+    text-decoration: none !important; /* Bỏ gạch chân */
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 1rem;
+    margin: 0 10px;
+    transition: none !important; /* Bỏ transition */
+    letter-spacing: 0.5px;
+    box-shadow: none !important; /* Bỏ box-shadow */
+    border: none;
+    
+    /* Ghi đè hiệu ứng làm tối mặc định của trình duyệt */
+    filter: brightness(100%) !important; 
+}
+
+/* Nút SỬA THÔNG TIN */
+.btn-edit {
+    background: #FF9800 !important; /* Cam nổi bật */
+    color: #FFFFFF !important;
+}
+.btn-edit:hover, .btn-edit:focus {
+    background: #FF9800 !important; /* Giữ nguyên màu khi hover/focus */
+    color: #FFFFFF !important;
+    filter: brightness(100%) !important; /* Bắt buộc không đổi độ sáng */
+}
+
+/* Nút QUAY LẠI */
+.btn-back {
+    background: #9E9E9E !important; /* Xám chuẩn (Grey 500) */
+    color: #FFFFFF !important;
+}
+.btn-back:hover, .btn-back:focus {
+    background: #9E9E9E !important; /* Giữ nguyên màu khi hover/focus */
+    color: #FFFFFF !important;
+    filter: brightness(100%) !important; /* Bắt buộc không đổi độ sáng */
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #00796B; }
+}
+
+@keyframes appear-slide {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+")
+</style>
+
+<div class="details-container">
+    <div class="title-container">
+        <h1 class="title">CHI TIẾT DƯỢC PHẨM</h1>
+    </div>
+    <div class="drug-name-header">@Model.TenThuoc</div>
+
+    <div class="details-card">
+        <dl>
+            <dt>MÔ TẢ</dt>
+            <dd>@Model.MoTa</dd>
+
+            <dt>CÁCH ĐÓNG GÓI</dt>
+            <dd>@Model.QuyCachDongGoi</dd>
+
+            <dt>LOẠI</dt>
+            <dd>@(Model.LoaiThuoc?.TenLoaiThuoc ?? "Chưa phân loại")</dd>
+
+            <dt>TỒN</dt>
+            <dd>@Model.SoLuongTon</dd>
+
+            <dt>GIÁ</dt>
+            <dd class="dd-price">@Model.GiaBan.ToString("N0")</dd>
+
+            <dt>TRẠNG THÁI</dt>
+            <dd class="@(Model.IsDeleted ? "dd-status-inactive" : "dd-status-active")">
+                @(Model.IsDeleted ? "NGỪNG KINH DOANH" : "HOẠT ĐỘNG")
+            </dd>
+        </dl>
+        <div class="actions">
+            <a asp-controller="Thuocs" asp-action="Edit" asp-route-id="@Model.ThuocId" class="btn-action btn-edit">
+                SỬA THÔNG TIN
+            </a>
+            <a asp-controller="Shop" asp-action="Index" class="btn-action btn-back">
+                QUAY LẠI
+            </a>
+        </div>
+    </div>
+</div>

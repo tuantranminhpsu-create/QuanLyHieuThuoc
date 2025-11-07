@@ -1,0 +1,204 @@
+﻿@model QuanLyHieuThuoc.Models.Entity.Thuoc
+
+@{
+    ViewData["Title"] = "Chi tiết thuốc";
+}
+
+<style>
+    body {
+        background-color: #F4F7F9 !important;
+        font-family: 'Inter', 'Segoe UI';
+        color: #333333;
+    }
+
+    .details-container {
+        padding: 50px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 80vh;
+    }
+
+    .detail-card {
+        max-width: 700px;
+        width: 100%;
+        background: #FFFFFF;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .header-content {
+        padding: 40px 40px 20px;
+        text-align: left;
+    }
+
+        .header-content h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #00796B;
+            margin-bottom: 5px;
+        }
+
+        .header-content h4 {
+            color: #757575;
+            font-weight: 600;
+            margin-bottom: 0;
+            font-size: 1.2rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+    .detail-list {
+        padding: 20px 40px;
+    }
+
+        .detail-list dt, .detail-list dd {
+            padding: 10px 0;
+            border-bottom: 1px dashed #EEEEEE;
+        }
+
+        .detail-list dt {
+            font-weight: 600;
+            color: #00796B;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .detail-list dd {
+            font-weight: 500;
+            color: #333333;
+        }
+
+    .value-price {
+        font-weight: 700;
+        color: #C62828;
+        font-size: 1.1rem;
+    }
+
+    .status-badge {
+        font-size: 0.9rem;
+        padding: 5px 12px;
+        border-radius: 50px;
+    }
+
+    .badge-success-custom {
+        background-color: #E8F5E9;
+        color: #2E7D32;
+    }
+
+    .badge-danger-custom {
+        background-color: #FFEBEE;
+        color: #D32F2F;
+    }
+
+    .card-footer-custom {
+        background-color: #FAFAFA;
+        padding: 20px 40px;
+        border-top: 1px solid #EEEEEE;
+        text-align: right;
+        display: flex;
+        justify-content: flex-end;
+        gap: 15px;
+    }
+
+    .btn-action-base {
+        font-weight: 700;
+        border-radius: 8px;
+        padding: 12px 25px;
+        transition: none !important;
+        box-shadow: none !important;
+        border: none;
+        text-transform: uppercase;
+        text-decoration: none !important;
+        filter: brightness(100%) !important;
+    }
+
+    .btn-edit-custom {
+        background-color: #FF9800 !important;
+        color: #FFFFFF !important;
+    }
+
+        .btn-edit-custom:hover, .btn-edit-custom:focus {
+            background-color: #FF9800 !important;
+            color: #FFFFFF !important;
+            filter: brightness(100%) !important;
+        }
+
+    .btn-back-custom {
+        background-color: #9E9E9E !important;
+        color: #FFFFFF !important;
+    }
+
+        .btn-back-custom:hover, .btn-back-custom:focus {
+            background-color: #9E9E9E !important;
+            color: #FFFFFF !important;
+            filter: brightness(100%) !important;
+        }
+
+</style>
+
+<div class="details-container">
+    <div class="detail-card">
+
+        <div class="header-content">
+            <h1>CHI TIẾT DƯỢC PHẨM</h1>
+            <h4>Thông tin sản phẩm hiện tại</h4>
+        </div>
+
+        <div class="detail-list">
+            <dl class="row">
+                <dt class="col-sm-4">Tên thuốc</dt>
+                <dd class="col-sm-8">
+                    @Model.TenThuoc
+                </dd>
+
+                <dt class="col-sm-4">Mô tả</dt>
+                <dd class="col-sm-8">
+                    @Model.MoTa
+                </dd>
+
+                <dt class="col-sm-4">Cách Đóng Gói</dt>
+                <dd class="col-sm-8">
+                    @Model.QuyCachDongGoi
+                </dd>
+
+                <dt class="col-sm-4">Loại</dt>
+                <dd class="col-sm-8">
+                    @(Model.LoaiThuoc != null ? Model.LoaiThuoc.TenLoaiThuoc : "Không xác định")
+                </dd>
+
+                <dt class="col-sm-4">Giá</dt>
+                <dd class="col-sm-8 value-price">
+                    @Model.GiaBan.ToString("N0") VNĐ
+                </dd>
+
+                <dt class="col-sm-4">Tồn</dt>
+                <dd class="col-sm-8">
+                    @Model.SoLuongTon
+                </dd>
+
+                <dt class="col-sm-4">Trạng thái</dt>
+                <dd class="col-sm-8">
+                    @if (Model.IsDeleted)
+                    {
+                        <span class="status-badge badge-danger-custom">Ngừng bán</span>
+                    }
+                    else
+                    {
+                        <span class="status-badge badge-success-custom">Hoạt động</span>
+                    }
+                </dd>
+            </dl>
+        </div>
+
+        <div class="card-footer-custom">
+            <a asp-action="Edit" asp-route-id="@Model.ThuocId" class="btn btn-action-base btn-edit-custom">
+                SỬA THÔNG TIN
+            </a>
+            <a asp-action="Index" class="btn btn-action-base btn-back-custom">
+                QUAY LẠI
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,196 @@
+﻿@model QuanLyHieuThuoc.Models.Entity.Thuoc
+
+@{
+    ViewData["Title"] = "Thêm mới Dược phẩm";
+}
+
+<style>
+    body {
+        background-color: #F4F7F9 !important;
+        font-family: 'Inter', 'Segoe UI';
+        color: #333333;
+    }
+
+    .create-container {
+        padding: 50px 15px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 80vh;
+    }
+
+    .create-card {
+        max-width: 650px;
+        width: 100%;
+        background: #FFFFFF;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #00796B;
+        margin-bottom: 5px;
+    }
+
+    h4 {
+        color: #757575;
+        font-weight: 600;
+        margin-bottom: 25px;
+        font-size: 1.2rem;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #E0E0E0;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid #CCCCCC;
+        border-radius: 8px;
+        padding: 15px;
+        height: auto;
+        font-size: 1rem;
+    }
+
+    .form-floating > label {
+        padding: 15px;
+        color: #757575;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #00796B;
+        box-shadow: 0 0 0 0.25rem rgba(0, 121, 107, 0.25);
+    }
+
+    .form-check-input {
+        border-radius: 4px;
+        width: 1.2em;
+        height: 1.2em;
+        margin-top: 0.25em;
+        border-color: #757575;
+    }
+
+        .form-check-input:checked {
+            background-color: #00796B;
+            border-color: #00796B;
+        }
+
+    .form-check-label {
+        color: #333333;
+        font-weight: 500;
+    }
+
+    .btn-action {
+        display: inline-block;
+        border-radius: 8px;
+        padding: 12px 25px;
+        text-decoration: none !important;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 1rem;
+        transition: none !important;
+        box-shadow: none !important;
+        border: none;
+        filter: brightness(100%) !important;
+    }
+
+    .btn-save {
+        background: #FF9800 !important;
+        color: #FFFFFF !important;
+    }
+
+        .btn-save:hover, .btn-save:focus {
+            background: #FF9800 !important;
+            color: #FFFFFF !important;
+            filter: brightness(100%) !important;
+        }
+
+    .btn-back {
+        background: #9E9E9E !important;
+        color: #FFFFFF !important;
+    }
+
+        .btn-back:hover, .btn-back:focus {
+            background: #9E9E9E !important;
+            color: #FFFFFF !important;
+            filter: brightness(100%) !important;
+        }
+
+    .form-actions {
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .link-back {
+        display: none;
+    }
+
+</style>
+
+<div class="create-container">
+    <div class="create-card">
+        <h1>THÊM MỚI DƯỢC PHẨM</h1>
+        <h4>Nhập thông tin chi tiết cho sản phẩm mới.</h4>
+
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="TenThuoc" class="form-control" placeholder="Tên Thuốc" />
+                <label asp-for="TenThuoc">Tên Thuốc</label>
+                <span asp-validation-for="TenThuoc" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="MoTa" class="form-control" placeholder="Mô Tả" />
+                <label asp-for="MoTa">Mô Tả</label>
+                <span asp-validation-for="MoTa" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="QuyCachDongGoi" class="form-control" placeholder="Cách Đóng Gói" />
+                <label asp-for="QuyCachDongGoi">Cách Đóng Gói</label>
+                <span asp-validation-for="QuyCachDongGoi" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="GiaBan" class="form-control" placeholder="Giá" />
+                <label asp-for="GiaBan">Giá</label>
+                <span asp-validation-for="GiaBan" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="SoLuongTon" class="form-control" placeholder="Tồn" />
+                <label asp-for="SoLuongTon">Tồn</label>
+                <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select asp-for="LoaiThuocId" class="form-select" asp-items="ViewBag.LoaiThuocId" id="LoaiThuocIdSelect"></select>
+                <label for="LoaiThuocIdSelect">Loại</label>
+                <span asp-validation-for="LoaiThuocId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group form-check mb-4">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsDeleted" />
+                    @(Html.DisplayNameFor(model => model.IsDeleted)) (Ngừng kinh doanh)
+                </label>
+            </div>
+
+            <div class="form-actions">
+                <input type="submit" value="TẠO MỚI" class="btn btn-action btn-save" />
+                <a asp-action="Index" class="btn btn-action btn-back">QUAY LẠI</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

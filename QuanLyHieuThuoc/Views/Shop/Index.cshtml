@@ -1,0 +1,267 @@
+﻿@model IEnumerable<QuanLyHieuThuoc.Models.Entity.Thuoc>
+
+@{
+    ViewData["Title"] = "Danh Mục Dược Phẩm";
+}
+
+<style>
+    body {
+        background-color: #F4F7F9 !important;
+        font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333333;
+    }
+
+    .shop-container {
+        padding: 40px 15px;
+        max-width: 1200px;
+        margin: 0 auto;
+        min-height: 85vh;
+    }
+
+    h1.page-title {
+        text-align: center;
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: #00796B;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    p.subtext {
+        text-align: center;
+        color: #757575;
+        margin-bottom: 35px;
+        font-size: 1.05rem;
+    }
+
+    .search-form-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 40px;
+    }
+
+    .input-group-custom {
+        max-width: 650px;
+        width: 100%;
+        display: flex;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        align-items: center;
+    }
+
+    .form-control-custom {
+        border: none;
+        padding: 14px 18px;
+        font-size: 1rem;
+        flex-grow: 1;
+        outline: none;
+    }
+
+    .btn-search {
+        background: #00796B !important;
+        border: none !important;
+        color: #FFFFFF !important;
+        padding: 12px 22px;
+        font-weight: 700;
+        transition: background-color 0.2s;
+    }
+
+        .btn-search:hover {
+            background: #004D40 !important;
+        }
+
+    .btn-clear {
+        background: #E0F2F1 !important;
+        border: none !important;
+        color: #00796B !important;
+        padding: 12px 18px;
+        font-weight: 700;
+        transition: background-color 0.2s;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+    }
+
+        .btn-clear:hover {
+            background: #B2DFDB !important;
+        }
+
+    hr.divider {
+        border: 0;
+        height: 1px;
+        background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 121, 107, 0.3), rgba(0, 0, 0, 0));
+        margin: 30px 0;
+    }
+
+    .category-section {
+        margin-bottom: 50px;
+        padding: 10px 0;
+    }
+
+    .category-title {
+        font-size: 2rem;
+        color: #00796B;
+        font-weight: 800;
+        margin-bottom: 30px;
+        text-align: left;
+        border-bottom: 4px solid #00796B;
+        padding-bottom: 8px;
+        display: inline-block;
+        padding-right: 25px;
+    }
+
+    .drug-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .drug-card {
+        background: #FFFFFF;
+        border: 1px solid #E0E0E0;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        padding: 30px;
+        transition: all 0.4s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+    }
+
+        .drug-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: #00796B;
+            background-color: #FFFFFF;
+        }
+
+            .drug-card:hover .drug-name {
+                color: #333333;
+            }
+
+            .drug-card:hover .drug-price {
+                color: #C62828;
+            }
+
+
+    .drug-header {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .drug-icon {
+        flex-shrink: 0;
+        width: 35px;
+        height: 35px;
+        background-color: #E0F2F1;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        color: #00796B;
+    }
+
+    .drug-name {
+        color: #333333;
+        font-weight: 700;
+        font-size: 1.45rem;
+        line-height: 1.3;
+        margin-bottom: 0;
+        padding-top: 5px;
+    }
+
+    .drug-price {
+        color: #C62828;
+        font-size: 1.6rem;
+        font-weight: 800;
+        margin-top: auto;
+        padding-top: 15px;
+    }
+
+    .action-center {
+        margin-top: 20px;
+        text-align: right;
+    }
+
+    .btn-view {
+        background: #FF9800;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 25px;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: none;
+        transition: none;
+        text-transform: uppercase;
+        font-size: 1rem;
+        letter-spacing: 0.5px;
+    }
+
+        .btn-view:hover {
+            background: #FF9800;
+            color: #FFFFFF;
+            box-shadow: none;
+        }
+</style>
+
+<div class="shop-container">
+    <h1>DANH MỤC DƯỢC PHẨM</h1>
+    <p class="subtext">
+        Nơi tìm kiếm và quản lý kho thuốc. Tổng cộng @Model.Count() sản phẩm đang được bán.
+    </p>
+
+    <div class="search-form-container">
+        <form asp-controller="Shop" asp-action="Index" method="get" class="input-group-custom">
+            <input type="text" name="searchString" class="form-control-custom"
+                   placeholder="Tìm kiếm theo tên, loại thuốc..."
+                   value="@ViewData["CurrentSearchString"]" />
+
+            <button class="btn btn-primary btn-search" type="submit">
+                <i class="fas fa-search"></i> TÌM
+            </button>
+            <a asp-controller="Shop" asp-action="Index" class="btn btn-secondary btn-clear">XÓA</a>
+        </form>
+    </div>
+
+    <hr class="divider" />
+
+    @foreach (var group in Model.GroupBy(t => t.LoaiThuoc?.TenLoaiThuoc ?? "Không phân loại"))
+    {
+        <div class="category-section">
+            <h2 class="category-title">@group.Key</h2>
+            <div class="drug-grid">
+                @foreach (var item in group)
+                {
+                    <div class="drug-card">
+                        <div class="drug-header">
+                            <div class="drug-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus-square">
+                                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                                    <line x1="12" x2="12" y1="8" y2="16" />
+                                    <line x1="8" x2="16" y1="12" y2="12" />
+                                </svg>
+                            </div>
+                            <div class="drug-name">@item.TenThuoc</div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="drug-price">@item.GiaBan.ToString("N0")</div>
+
+                            <div class="action-center">
+                                <a asp-controller="Shop" asp-action="Details" asp-route-id="@item.ThuocId" class="btn-view">
+                                    CHI TIẾT
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

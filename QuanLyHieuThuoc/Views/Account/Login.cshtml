@@ -1,0 +1,125 @@
+﻿@model QuanLyHieuThuoc.Controllers.AccountController.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<style>
+    body {
+        background-color: #F4F7F9 !important;
+        font-family: 'Inter', 'Segoe UI';
+        color: #333333;
+    }
+
+    .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 50px 15px;
+    }
+
+    .login-card {
+        max-width: 400px;
+        width: 100%;
+        background: #FFFFFF;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        padding: 40px;
+        text-align: center;
+    }
+
+    h2.login-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #00796B;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+
+    .login-subtitle {
+        color: #757575;
+        margin-bottom: 30px;
+        font-size: 1rem;
+    }
+
+    hr {
+        border-top: 1px solid #E0E0E0;
+        margin: 20px 0;
+    }
+
+    .form-control {
+        border: 1px solid #CCCCCC;
+        border-radius: 8px;
+        padding: 15px;
+        height: auto;
+        font-size: 1rem;
+    }
+
+    .form-floating > label {
+        padding: 15px;
+    }
+
+    .form-control:focus {
+        border-color: #00796B;
+        box-shadow: 0 0 0 0.25rem rgba(0, 121, 107, 0.25);
+    }
+
+    .btn-login {
+        background: #00796B !important;
+        border-color: #00796B !important;
+        color: #FFFFFF;
+        font-weight: 700;
+        padding: 12px 0;
+        border-radius: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: background-color 0.2s, box-shadow 0.2s;
+    }
+
+        .btn-login:hover {
+            background: #004D40 !important;
+            border-color: #004D40 !important;
+            box-shadow: 0 4px 10px rgba(0, 121, 107, 0.4);
+        }
+
+    .text-danger {
+        font-size: 0.9rem;
+    }
+
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <h2 class="login-title">ĐĂNG NHẬP</h2>
+        <p class="login-subtitle">Quản lý hệ thống nhà thuốc</p>
+
+        <section>
+            <form id="account" asp-controller="Account" asp-action="Login" method="post">
+                <hr />
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="TenDangNhap" class="form-control" placeholder="Tên đăng nhập" />
+                    <label asp-for="TenDangNhap">Tên Đăng Nhập</label>
+                    <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input asp-for="MatKhau" class="form-control" placeholder="Mật khẩu" />
+                    <label asp-for="MatKhau">Mật Khẩu</label>
+                    <span asp-validation-for="MatKhau" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-login">
+                        ĐĂNG NHẬP
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
